@@ -1,12 +1,490 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Toaster - Order Food Online</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toaster - Online Food Delivery</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = {theme: {extend: {colors: {orange: {500: '#ff6b35',600: '#ed5724'}}}}}</script>
+
+  <style>
+    body {font-family: Arial, sans-serif; background: #fffaf6;}
+    .food-card {transition: .25s;}
+    .food-card:hover {transform: translateY(-5px);}
+    .category.active {background: #e4281b; color: white;}
+    .hide-scroll::-webkit-scrollbar {display: none;}
+  </style>
 </head>
-<body>
-    <script src="script.js"></script>
+
+<body class="text-gray-800">
+
+<header class="bg-white sticky top-0 z-50 shadow-sm">
+  <nav class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+    <a href="#" class="text-3xl font-black text-red-600">
+      Toaster<span class="text-gray-900"></span>
+    </a>
+    <div class="hidden md:flex gap-8 font-semibold text-gray-600">
+      <a href="#" class="text-red-600">Home</a>
+      <a href="#menu" class="hover:text-red-600">Menu</a>
+      <a href="#about" class="hover:text-red-600">About</a>
+      <a href="#contact" class="hover:text-red-600">Contact</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <button onclick="toggleCart()" class="relative bg-red-600 text-white px-5 py-3 rounded-full font-bold">
+        Cart
+        <span id="cartCount" class="absolute -top-2 -right-2 bg-black text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+      </button>
+
+      <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden text-2xl">☰</button>
+    </div>
+  </nav>
+    <div id="mobileMenu" class="hidden md:hidden px-5 pb-4 space-y-3 font-semibold">
+        <a class="block" href="#">Home</a>
+        <a class="block" href="#menu">Menu</a>
+        <a class="block" href="#about">About</a>
+        <a class="block" href="#contact">Contact</a>
+    </div>
+</header>
+
+<section class="max-w-7xl mx-auto px-5 py-12 md:py-20">
+  <div class="grid md:grid-cols-2 items-center gap-10">
+
+    <div>
+      <span class="bg-red-100 text-red-600 px-4 py-2 rounded-full font-bold text-sm">
+        Delicious food, delivered fast
+      </span>
+
+      <h1 class="text-5xl md:text-7xl font-black mt-7 leading-tight">
+        Hungry? <br>
+        <span class="text-red-600">Let's Eat!</span>
+      </h1>
+
+      <p class="text-gray-500 mt-6 text-lg leading-relaxed">
+        Discover delicious meals, freshly prepared and delivered
+        straight to your doorstep. Good food, good mood!
+      </p>
+
+      <div class="flex flex-wrap gap-4 mt-8">
+        <a href="#menu"
+          class="bg-red-600 hover:bg-red-600 text-white px-8 py-4 rounded-full font-bold">
+          Order Now →
+        </a>
+        <a href="#about"
+          class="border border-gray-300 px-8 py-4 rounded-full font-bold">
+          Explore
+        </a>
+      </div>
+
+      <div class="flex gap-8 mt-10">
+        <div>
+          <h3 class="text-2xl font-black">4.9</h3>
+          <p class="text-sm text-gray-500">Customer rating</p>
+        </div>
+        <div>
+          <h3 class="text-2xl font-black">30 min</h3>
+          <p class="text-sm text-gray-500">Fast delivery</p>
+        </div>
+        <div>
+          <h3 class="text-2xl font-black">100%</h3>
+          <p class="text-sm text-gray-500">Fresh food</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="bg-red-100 rounded-full aspect-square flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900" class="w-11/12 rounded-full object-cover" alt="Delicious burger">
+      </div>
+      <div class="absolute bottom-5 left-0 bg-white shadow-xl rounded-2xl p-4">
+        <p class="font-black text-xl">Tasty Burger</p>
+        <p class="text-red-600 font-bold">Starting at ₹149</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-5 py-10">
+  <div class="flex justify-between items-center mb-7">
+    <div>
+      <p class="text-red-600 font-bold">EXPLORE</p>
+      <h2 class="text-3xl font-black">Food Categories</h2>
+    </div>
+  </div>
+
+  <div class="flex gap-3 overflow-x-auto hide-scroll pb-3">
+    <button class="category active px-6 py-3 rounded-full whitespace-nowrap font-bold"
+      onclick="filterFood('All',this)">All</button>
+    <button class="category bg-white px-6 py-3 rounded-full whitespace-nowrap font-bold"
+      onclick="filterFood('Burger',this)">Burgers</button>
+    <button class="category bg-white px-6 py-3 rounded-full whitespace-nowrap font-bold"
+      onclick="filterFood('Pizza',this)">Pizza</button>
+    <button class="category bg-white px-6 py-3 rounded-full whitespace-nowrap font-bold"
+      onclick="filterFood('Drinks',this)">Drinks</button>
+    <button class="category bg-white px-6 py-3 rounded-full whitespace-nowrap font-bold"
+      onclick="filterFood('Dessert',this)">Desserts</button>
+  </div>
+</section>
+
+<section id="menu" class="max-w-7xl mx-auto px-5 py-10">
+
+  <div class="flex flex-col md:flex-row justify-between gap-5 mb-8">
+    <div>
+      <p class="text-red-600 font-bold">OUR MENU</p>
+      <h2 class="text-4xl font-black">Popular Dishes</h2>
+    </div>
+
+    <input id="searchInput"
+      oninput="renderFood()"
+      type="search"
+      placeholder="Search your food..."
+      class="border border-gray-200 rounded-full px-6 py-3 outline-none focus:border-red-600 w-full md:w-80">
+  </div>
+
+  <div id="foodGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+</section>
+
+<section id="about" class="bg-red-100 mt-16 py-16">
+  <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-2 gap-10 items-center">
+    <img
+      src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900"
+      class="rounded-3xl w-full h-80 object-cover"
+      alt="Freshly prepared food">
+
+    <div>
+      <p class="text-red-600 font-bold">ABOUT TOASTER</p>
+      <h2 class="text-4xl md:text-5xl font-black mt-3">
+        Great Food.<br>Great Moments.
+      </h2>
+      <p class="text-gray-600 mt-5 leading-relaxed">
+        At Toaster, we believe that great food brings people together.
+        Our menu is filled with delicious choices, prepared with care
+        and made to brighten your day.
+      </p>
+      <a href="#menu"
+        class="inline-block mt-7 bg-red-600 text-white px-7 py-4 rounded-full font-bold">
+        Explore Our Menu →
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="bg-gray-950 text-white py-12">
+  <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-3 gap-10">
+    <div>
+      <h2 class="text-3xl font-black text-red-600">Toaster.</h2>
+      <p class="text-gray-400 mt-4">
+        Fresh food, happy moments. Your favorite food destination.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-bold text-xl">Quick Links</h3>
+      <div class="flex flex-col gap-3 text-gray-400 mt-4">
+        <a href="#">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About Us</a>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-bold text-xl">Contact Us</h3>
+      <p class="text-gray-400 mt-4">Email: toaster@toaster.com</p>
+      <p class="text-gray-400 mt-2">Phone: +91 11111 11111</p>
+    </div>
+  </div>
+
+  <div class="text-center text-gray-500 mt-12 border-t border-gray-800 pt-6">
+    © 2026 Toaster. All rights reserved.
+  </div>
+</footer>
+
+<div id="cartOverlay"
+  onclick="toggleCart()"
+  class="hidden fixed inset-0 bg-black/50 z-[60]"></div>
+
+<div id="cartPanel"
+  class="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white z-[70] translate-x-full transition-transform duration-300 p-6 flex flex-col">
+
+  <div class="flex justify-between items-center border-b pb-5">
+    <h2 class="text-2xl font-black">Your Cart</h2>
+    <button onclick="toggleCart()" class="text-3xl">&times;</button>
+  </div>
+
+  <div id="cartItems" class="flex-1 overflow-y-auto py-5 space-y-4">
+    <p class="text-center text-gray-400 mt-20">Your cart is empty!</p>
+  </div>
+
+  <div class="border-t pt-5">
+    <div class="flex justify-between font-bold text-xl mb-5">
+      <span>Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button onclick="checkout()"
+      class="bg-red-600 hover:bg-red-600 text-white w-full py-4 rounded-full font-bold">
+      Proceed to Checkout →
+    </button>
+  </div>
+</div>
+
+<div id="checkoutModal"
+  class="hidden fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4">
+
+  <div class="bg-white rounded-3xl p-7 w-full max-w-md">
+    <div class="flex justify-between">
+      <h2 class="text-2xl font-black">Checkout</h2>
+      <button onclick="closeCheckout()" class="text-2xl">&times;</button>
+    </div>
+
+    <form id="checkoutForm" class="mt-6 space-y-4">
+      <input required placeholder="Your Full Name"
+        class="w-full border rounded-xl p-4">
+      <input required type="tel" placeholder="Phone Number"
+        class="w-full border rounded-xl p-4">
+      <textarea required placeholder="Delivery Address"
+        class="w-full border rounded-xl p-4"></textarea>
+
+      <select class="w-full border rounded-xl p-4">
+        <option>Cash on Delivery</option>
+        <option>UPI (Demo)</option>
+      </select>
+
+      <p id="checkoutTotal" class="font-black text-xl"></p>
+
+      <button class="bg-red-600 text-white w-full p-4 rounded-full font-bold">
+        Place Order
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+
+// FOOD DATA
+const foods = [
+  {
+    id: 1, name: "Classic Burger", category: "Burger",
+    price: 149, rating: 4.9,
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900"
+  },
+  {
+    id: 2, name: "Cheese Pizza", category: "Pizza",
+    price: 249, rating: 4.8,
+    image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=500"
+  },
+  {
+    id: 3, name: "French Fries", category: "Burger",
+    price: 99, rating: 4.7,
+    image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500"
+  },
+  {
+    id: 4, name: "Cold Coffee", category: "Drinks",
+    price: 119, rating: 4.9,
+    image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500"
+  },
+  {
+    id: 5, name: "Chocolate Cake", category: "Dessert",
+    price: 179, rating: 4.8,
+    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500"
+  },
+  {
+    id: 6, name: "Pepperoni Pizza", category: "Pizza",
+    price: 299, rating: 4.9,
+    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500"
+  },
+  {
+    id: 7, name: "Chocolate Shake", category: "Drinks",
+    price: 139, rating: 4.7,
+    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500"
+  },
+  {
+    id: 8, name: "Donut", category: "Dessert",
+    price: 89, rating: 4.6,
+    image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500"
+  }
+];
+
+let cart = [];
+let currentCategory = "All";
+
+// RENDER FOOD
+function renderFood() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+
+  const filtered = foods.filter(food =>
+    (currentCategory === "All" || food.category === currentCategory) &&
+    food.name.toLowerCase().includes(search)
+  );
+
+  const grid = document.getElementById("foodGrid");
+
+  if (!filtered.length) {
+    grid.innerHTML = `<p class="col-span-full text-center text-gray-500 py-12">No food found!</p>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(food => `
+    <div class="food-card bg-white rounded-3xl shadow-sm overflow-hidden border border-gray-100">
+      <div class="relative">
+        <img src="${food.image}" alt="${food.name}"
+          class="w-full h-52 object-cover">
+        <span class="absolute top-3 right-3 bg-white rounded-full px-3 py-2 text-sm font-bold">
+          ★ ${food.rating}
+        </span>
+      </div>
+
+      <div class="p-5">
+        <p class="text-xs text-red-600 font-bold">${food.category}</p>
+        <h3 class="font-black text-xl mt-2">${food.name}</h3>
+
+        <div class="flex items-center justify-between mt-5">
+          <span class="text-2xl font-black">₹${food.price}</span>
+          <button onclick="addToCart(${food.id})"
+            class="bg-red-600 hover:bg-red-600 text-white rounded-full w-11 h-11 text-2xl">
+            +
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+// FILTER
+function filterFood(category, button) {
+  currentCategory = category;
+
+  document.querySelectorAll(".category").forEach(btn =>
+    btn.classList.remove("active")
+  );
+
+  button.classList.add("active");
+  renderFood();
+}
+
+// ADD TO CART
+function addToCart(id) {
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({ id, quantity: 1 });
+  }
+
+  updateCart();
+}
+
+// QUANTITY
+function changeQuantity(id, change) {
+  const item = cart.find(item => item.id === id);
+  if (!item) return;
+
+  item.quantity += change;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(item => item.id !== id);
+  }
+
+  updateCart();
+}
+
+// UPDATE CART
+function updateCart() {
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  const total = cart.reduce((sum, item) => {
+    const food = foods.find(food => food.id === item.id);
+    return sum + food.price * item.quantity;
+  }, 0);
+
+  document.getElementById("cartCount").innerText = count;
+  document.getElementById("cartTotal").innerText = "₹" + total;
+
+  const cartItems = document.getElementById("cartItems");
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = `
+      <p class="text-center text-gray-400 mt-20">
+        Your cart is empty!
+      </p>`;
+    return;
+  }
+
+  cartItems.innerHTML = cart.map(item => {
+    const food = foods.find(food => food.id === item.id);
+
+    return `
+      <div class="flex gap-4 items-center border-b pb-4">
+        <img src="${food.image}"
+          class="w-20 h-20 rounded-xl object-cover">
+
+        <div class="flex-1">
+          <h3 class="font-bold">${food.name}</h3>
+          <p class="text-red-600 font-bold">₹${food.price}</p>
+
+          <div class="flex items-center gap-3 mt-2">
+            <button onclick="changeQuantity(${food.id},-1)"
+              class="bg-gray-100 w-7 h-7 rounded-full">-</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeQuantity(${food.id},1)"
+              class="bg-red-100 w-7 h-7 rounded-full">+</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// CART SIDEBAR
+function toggleCart() {
+  document.getElementById("cartPanel").classList.toggle("translate-x-full");
+  document.getElementById("cartOverlay").classList.toggle("hidden");
+}
+
+// CHECKOUT
+function checkout() {
+  if (!cart.length) {
+    alert("Please add food to your cart first!");
+    return;
+  }
+
+  const total = cart.reduce((sum, item) => {
+    const food = foods.find(food => food.id === item.id);
+    return sum + food.price * item.quantity;
+  }, 0);
+
+  document.getElementById("checkoutTotal").innerText =
+    "Order Total: ₹" + total;
+
+  document.getElementById("checkoutModal").classList.remove("hidden");
+}
+
+function closeCheckout() {
+  document.getElementById("checkoutModal").classList.add("hidden");
+}
+
+// PLACE ORDER (DEMO)
+document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const orderId = "TST" + Date.now().toString().slice(-6);
+
+  alert("Order placed successfully!\nOrder ID: " + orderId);
+
+  cart = [];
+  updateCart();
+  closeCheckout();
+  toggleCart();
+  this.reset();
+});
+
+// INITIALIZE
+renderFood();
+updateCart();
+
+</script>
+
 </body>
 </html>
