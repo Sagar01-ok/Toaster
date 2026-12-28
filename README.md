@@ -1,3 +1,3 @@
-# HTML_Projects
+# TOASTER
 
 Toaster: Online Food Delivery website made with HTML, tailwind CSS, JS & love ;)
